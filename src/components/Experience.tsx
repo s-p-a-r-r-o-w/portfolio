@@ -7,7 +7,7 @@ export default function Experience() {
       <h3 className="section-label">Experience</h3>
       <div className="timeline">
         {experience.map((e) => (
-          <BorderGlow key={e.role} className="timeline-item" borderRadius={0}>
+          <BorderGlow key={`${e.company}-${e.role}`} className="timeline-item" borderRadius={0}>
             <div className="timeline-header">
               <div>
                 <h4 className="timeline-role">{e.role}</h4>
