@@ -24,7 +24,7 @@ export default function Capabilities({ onSelectCategory }: CapabilitiesProps) {
       id="capabilities"
       variant="transparent"
       maxWidth={1120}
-      paddingBlock={7}
+      paddingBlock={6}
       paddingInline={4}
       className="mx-auto scroll-mt-20"
     >
@@ -32,7 +32,7 @@ export default function Capabilities({ onSelectCategory }: CapabilitiesProps) {
         <Divider />
         <HStack hAlign="between" vAlign="end" wrap="wrap" gap={2}>
           <VStack gap={1}>
-            <Text type="code" size="xs" color="accent" weight="medium">
+            <Text type="code" size="xsm" color="accent" weight="medium">
               01 · WHAT I BUILD
             </Text>
             <Heading level={2} type="display-3" weight="medium">
@@ -53,13 +53,13 @@ export default function Capabilities({ onSelectCategory }: CapabilitiesProps) {
               height="100%"
               onClick={() => handleSelect(cap.targetFilter)}
             >
-              <VStack gap={2.5} height="100%" vAlign="between">
+              <VStack gap={2} height="100%" vAlign="between">
                 <VStack gap={2}>
                   <HStack hAlign="between" vAlign="center" gap={2}>
-                    <Text type="code" size="xs" color="accent" weight="medium">
+                    <Text type="code" size="xsm" color="accent" weight="medium">
                       {`[0${index + 1}]`}
                     </Text>
-                    <Text type="code" size="xs" color="secondary">
+                    <Text type="code" size="xsm" color="secondary">
                       {cap.subtitle}
                     </Text>
                   </HStack>
@@ -74,7 +74,7 @@ export default function Capabilities({ onSelectCategory }: CapabilitiesProps) {
 
                   <VStack gap={1} paddingBlockStart={0.5}>
                     {cap.highlights.map((item) => (
-                      <Text key={item} type="supporting" size="xs" color="secondary">
+                      <Text key={item} type="supporting" size="xsm" color="secondary">
                         {`▸ ${item}`}
                       </Text>
                     ))}
@@ -82,7 +82,7 @@ export default function Capabilities({ onSelectCategory }: CapabilitiesProps) {
                 </VStack>
 
                 <HStack gap={1} vAlign="center" paddingBlockStart={1}>
-                  <Text type="code" size="xs" color="accent" weight="medium">
+                  <Text type="code" size="xsm" color="accent" weight="medium">
                     Filter systems
                   </Text>
                   <ArrowRight size={13} className="text-accent" />

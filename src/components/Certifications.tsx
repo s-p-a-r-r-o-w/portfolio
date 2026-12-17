@@ -1,6 +1,8 @@
 import { ExternalLink } from 'lucide-react';
 import { SiDocker } from 'react-icons/si';
 import Anthropic from '@lobehub/icons/es/Anthropic';
+import IBM from '@lobehub/icons/es/IBM';
+import LangChain from '@lobehub/icons/es/LangChain';
 import { Card } from '@astryxdesign/core/Card';
 import { Divider } from '@astryxdesign/core/Divider';
 import { HStack } from '@astryxdesign/core/HStack';
@@ -10,20 +12,18 @@ import { Section } from '@astryxdesign/core/Section';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
 import elasticLogo from '../assets/elastic-logo.svg';
-import ibmLogo from '../assets/ibm-svgrepo.svg';
-import langchainLogo from '../assets/langchain-logo.png';
 import { certifications, type IssuerKey } from '../data';
 
 const getIssuerIcon = (issuerKey: IssuerKey) => {
   switch (issuerKey) {
     case 'anthropic':
-      return <Anthropic size={24} className="shrink-0" />;
+      return <Anthropic size={24} className="shrink-0" aria-hidden="true" />;
     case 'langchain':
-      return <img src={langchainLogo} alt="" className="size-6 shrink-0" />;
+      return <LangChain size={24} className="shrink-0" aria-hidden="true" />;
     case 'ibm':
-      return <img src={ibmLogo} alt="" className="size-6 shrink-0" />;
+      return <IBM size={24} className="shrink-0" aria-hidden="true" />;
     case 'docker':
-      return <SiDocker size={24} className="shrink-0" />;
+      return <SiDocker size={24} className="shrink-0" aria-hidden="true" />;
     case 'elastic':
       return <img src={elasticLogo} alt="" className="size-6 shrink-0" />;
   }

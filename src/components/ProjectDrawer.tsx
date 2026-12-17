@@ -33,7 +33,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
         <VStack gap={4}>
           <HStack hAlign="between" vAlign="start" gap={3}>
             <VStack gap={1}>
-              <Text type="code" size="xs" color="accent" weight="medium">
+              <Text type="code" size="xsm" color="accent" weight="medium">
                 {project.category}
               </Text>
               <Heading level={2} type="display-3" weight="semibold">
@@ -56,7 +56,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           <Divider />
 
           <VStack gap={1.5}>
-            <Text type="code" size="xs" color="secondary" weight="semibold">
+            <Text type="code" size="xsm" color="secondary" weight="semibold">
               PROBLEM &amp; CONTEXT
             </Text>
             <Text type="body" size="sm" color="primary">
@@ -65,14 +65,14 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           </VStack>
 
           <VStack gap={2}>
-            <Text type="code" size="xs" color="secondary" weight="semibold">
+            <Text type="code" size="xsm" color="secondary" weight="semibold">
               ARCHITECTURE FLOW
             </Text>
             <HStack gap={1.5} wrap="wrap" vAlign="center">
               {project.architectureFlow.map((step, index) => (
                 <Fragment key={step}>
                   <Card padding={2} variant="muted">
-                    <Text type="code" size="xs" weight="medium">
+                    <Text type="code" size="xsm" weight="medium">
                       {step}
                     </Text>
                   </Card>
@@ -85,7 +85,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           </VStack>
 
           <VStack gap={1.5}>
-            <Text type="code" size="xs" color="secondary" weight="semibold">
+            <Text type="code" size="xsm" color="secondary" weight="semibold">
               KEY ENGINEERING HIGHLIGHTS
             </Text>
             <List density="compact" edge="flush">
@@ -93,7 +93,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                 <ListItem
                   key={highlight}
                   startContent={
-                    <Text type="code" size="xs" color="accent">
+                    <Text type="code" size="xsm" color="accent">
                       ▸
                     </Text>
                   }
@@ -108,7 +108,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
           </VStack>
 
           <VStack gap={1.5}>
-            <Text type="code" size="xs" color="secondary" weight="semibold">
+            <Text type="code" size="xsm" color="secondary" weight="semibold">
               STACK
             </Text>
             <HStack gap={1.5} wrap="wrap">

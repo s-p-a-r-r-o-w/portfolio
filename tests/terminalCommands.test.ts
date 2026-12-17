@@ -28,6 +28,18 @@ test('matches individual project names and returns projectId for drawer opening'
 
   const omni = resolveTerminalCommand('tell me about omnierrand');
   assert.equal(omni.projectId, 'omnierrand');
+
+  const mcp = resolveTerminalCommand('mcp');
+  assert.equal(mcp.projectId, 'kibana-mcp-server');
+  assert.ok(mcp.lines.some((l) => l.includes('Kibana')));
+});
+
+test('supports multi-agent architecture and bridge queries', () => {
+  const multiAgent = resolveTerminalCommand('show multi-agent architecture');
+  assert.ok(multiAgent.lines.some((l) => l.includes('Multi-Agent Orchestration')));
+
+  const bridge = resolveTerminalCommand('bridge');
+  assert.ok(bridge.lines.some((l) => l.includes('Bridge Solutions Group')));
 });
 
 test('handles empty or unknown commands gracefully with help hint', () => {

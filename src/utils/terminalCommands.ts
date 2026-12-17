@@ -54,7 +54,8 @@ export function resolveTerminalCommand(rawInput: string): TerminalOutput {
       query.includes(p.id) ||
       query.includes(p.title.toLowerCase()) ||
       (p.id === 'pileup-street-ace' && (query.includes('pileup') || query.includes('street ace'))) ||
-      (p.id === 'kibana-mcp-server' && (query.includes('kibana') || query.includes('bifrost')))
+      (p.id === 'kibana-mcp-server' &&
+        (query.includes('kibana') || query.includes('bifrost') || query.includes('mcp')))
   );
 
   if (matchedProject) {
@@ -69,7 +70,14 @@ export function resolveTerminalCommand(rawInput: string): TerminalOutput {
     };
   }
 
-  if (query.includes('build') || query.includes('capabilit') || query.includes('potential')) {
+  if (
+    query.includes('build') ||
+    query.includes('capabilit') ||
+    query.includes('potential') ||
+    query.includes('multi-agent') ||
+    query.includes('architecture') ||
+    query.includes('orchestrat')
+  ) {
     return {
       lines: capabilities.map((c, idx) => `[0${idx + 1}] ${c.title} — ${c.subtitle}`),
     };
@@ -84,7 +92,13 @@ export function resolveTerminalCommand(rawInput: string): TerminalOutput {
     };
   }
 
-  if (query.includes('experience') || query.includes('impact') || query.includes('pwc') || query.includes('pivotree')) {
+  if (
+    query.includes('experience') ||
+    query.includes('impact') ||
+    query.includes('pwc') ||
+    query.includes('pivotree') ||
+    query.includes('bridge')
+  ) {
     return {
       lines: experience.map((e) => `${e.role} @ ${e.company} (${e.period})`),
     };

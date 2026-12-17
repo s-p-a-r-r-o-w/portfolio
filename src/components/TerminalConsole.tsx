@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Terminal } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
@@ -34,6 +34,13 @@ const INITIAL_ENTRIES: TerminalEntry[] = [
 export default function TerminalConsole({ onInspectProject }: TerminalConsoleProps) {
   const [entries, setEntries] = useState<TerminalEntry[]>(INITIAL_ENTRIES);
   const [input, setInput] = useState('');
+  const transcriptRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = transcriptRef.current;
+    if (!el || entries.length <= 1) return;
+    el.scrollTop = el.scrollHeight;
+  }, [entries]);
 
   const runCommand = (rawCommand: string) => {
     const trimmed = rawCommand.trim();
@@ -58,7 +65,7 @@ export default function TerminalConsole({ onInspectProject }: TerminalConsolePro
     setInput('');
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLElement>) => {
     e.preventDefault();
     runCommand(input);
   };
@@ -75,7 +82,7 @@ export default function TerminalConsole({ onInspectProject }: TerminalConsolePro
           </HStack>
           <HStack gap={1} vAlign="center">
             <StatusDot variant="success" label="Terminal ready" />
-            <Text type="code" size="xs" color="secondary">
+            <Text type="code" size="xsm" color="secondary">
               ready
             </Text>
           </HStack>
@@ -84,8 +91,9 @@ export default function TerminalConsole({ onInspectProject }: TerminalConsolePro
         <Divider />
 
         <VStack
+          ref={transcriptRef}
           padding={3}
-          gap={2.5}
+          gap={2}
           isScrollable
           height={240}
           aria-live="polite"
@@ -94,7 +102,7 @@ export default function TerminalConsole({ onInspectProject }: TerminalConsolePro
           {entries.map((entry) => (
             <VStack key={entry.id} gap={1}>
               {entry.prompt && (
-                <Text type="code" size="xs" color="accent" weight="medium">
+                <Text type="code" size="xsm" color="accent" weight="medium">
                   {`$ ${entry.prompt}`}
                 </Text>
               )}
@@ -102,7 +110,7 @@ export default function TerminalConsole({ onInspectProject }: TerminalConsolePro
                 <Text
                   key={`${entry.id}-${index}`}
                   type="code"
-                  size="xs"
+                  size="xsm"
                   color={entry.prompt ? 'primary' : 'secondary'}
                 >
                   {line}

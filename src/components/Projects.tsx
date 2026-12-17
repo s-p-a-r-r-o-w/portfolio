@@ -37,7 +37,7 @@ export default function Projects({
       id="projects"
       variant="transparent"
       maxWidth={1120}
-      paddingBlock={7}
+      paddingBlock={6}
       paddingInline={4}
       className="mx-auto scroll-mt-20"
     >
@@ -45,7 +45,7 @@ export default function Projects({
         <Divider />
         <HStack hAlign="between" vAlign="end" wrap="wrap" gap={2}>
           <VStack gap={1}>
-            <Text type="code" size="xs" color="accent" weight="medium">
+            <Text type="code" size="xsm" color="accent" weight="medium">
               02 · FEATURED WORK
             </Text>
             <Heading level={2} type="display-3" weight="medium">
@@ -77,13 +77,13 @@ export default function Projects({
               height="100%"
               onClick={() => onSelectProject(project)}
             >
-              <VStack gap={2.5} height="100%" vAlign="between">
+              <VStack gap={2} height="100%" vAlign="between">
                 <VStack gap={2}>
                   <HStack hAlign="between" vAlign="center" gap={2}>
-                    <Text type="code" size="xs" color="accent" weight="medium">
+                    <Text type="code" size="xsm" color="accent" weight="medium">
                       {`[0${index + 1}]`}
                     </Text>
-                    <Text type="code" size="xs" color="secondary">
+                    <Text type="code" size="xsm" color="secondary">
                       {project.category}
                     </Text>
                   </HStack>
@@ -104,7 +104,7 @@ export default function Projects({
                 </VStack>
 
                 <HStack gap={1} vAlign="center" paddingBlockStart={1}>
-                  <Text type="code" size="xs" color="accent" weight="medium">
+                  <Text type="code" size="xsm" color="accent" weight="medium">
                     Inspect architecture
                   </Text>
                   <ArrowRight size={13} className="text-accent" />
