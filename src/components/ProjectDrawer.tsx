@@ -1,5 +1,15 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment } from 'react';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { Divider } from '@astryxdesign/core/Divider';
+import { Drawer } from '@astryxdesign/core/Drawer';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Heading } from '@astryxdesign/core/Heading';
+import { List, ListItem } from '@astryxdesign/core/List';
+import { Text } from '@astryxdesign/core/Text';
+import { Token } from '@astryxdesign/core/Token';
+import { VStack } from '@astryxdesign/core/VStack';
 import type { ProjectItem } from '../data';
 
 interface ProjectDrawerProps {
@@ -7,143 +17,122 @@ interface ProjectDrawerProps {
   onClose: () => void;
 }
 
-function isOutsideDialog(e: PointerEvent, dialog: HTMLDialogElement): boolean {
-  const rect = dialog.getBoundingClientRect();
-  return (
-    e.clientX < rect.left ||
-    e.clientX > rect.right ||
-    e.clientY < rect.top ||
-    e.clientY > rect.bottom
-  );
-}
-
 export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (project && !dialog.open) {
-      dialog.showModal();
-    } else if (!project && dialog.open) {
-      dialog.close();
-    }
-  }, [project]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
-
-    let pressedOutside = false;
-    const handlePointerDown = (e: PointerEvent) => {
-      pressedOutside = dialog.open && isOutsideDialog(e, dialog);
-    };
-    const handlePointerUp = (e: PointerEvent) => {
-      if (dialog.open && pressedOutside && isOutsideDialog(e, dialog)) {
-        dialog.close();
-      }
-      pressedOutside = false;
-    };
-
-    dialog.addEventListener('pointerdown', handlePointerDown);
-    dialog.addEventListener('pointerup', handlePointerUp);
-    return () => {
-      dialog.removeEventListener('pointerdown', handlePointerDown);
-      dialog.removeEventListener('pointerup', handlePointerUp);
-    };
-  }, []);
-
   return (
-    <dialog
-      ref={dialogRef}
-      className="drawer-dialog"
-      aria-labelledby="drawer-project-title"
-      onClose={onClose}
-      {...({ closedby: 'any' } as Record<string, string>)}
+    <Drawer
+      isOpen={Boolean(project)}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      label={project?.title ?? 'System architecture'}
+      side="end"
+      width={560}
+      padding={5}
     >
       {project && (
-        <div className="drawer-panel">
-          <div className="drawer-header">
-            <div>
-              <span className="project-category-badge">{project.category}</span>
-              <h1
-                id="drawer-project-title"
-                style={{ fontSize: '1.35rem', fontWeight: 800, marginTop: '0.3rem', lineHeight: 1.25 }}
-              >
+        <VStack gap={4}>
+          <HStack hAlign="between" vAlign="start" gap={3}>
+            <VStack gap={1}>
+              <Text type="code" size="xs" color="accent" weight="medium">
+                {project.category}
+              </Text>
+              <Heading level={2} type="display-3" weight="semibold">
                 {project.title}
-              </h1>
-              <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: '0.35rem' }}>
+              </Heading>
+              <Text type="supporting" size="sm" color="secondary">
                 {project.tagline}
-              </p>
-            </div>
-            <button
-              type="button"
-              className="drawer-close"
-              aria-label="Close case study"
-              autoFocus
-              onClick={() => dialogRef.current?.close()}
-            >
-              <X size={18} />
-            </button>
-          </div>
+              </Text>
+            </VStack>
+            <Button
+              isIconOnly
+              variant="ghost"
+              size="sm"
+              label="Close case study"
+              icon={<X size={16} />}
+              onClick={onClose}
+            />
+          </HStack>
 
-          <div>
-            <h2 className="drawer-section-title">Problem & Context</h2>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text)', lineHeight: 1.65 }}>
+          <Divider />
+
+          <VStack gap={1.5}>
+            <Text type="code" size="xs" color="secondary" weight="semibold">
+              PROBLEM &amp; CONTEXT
+            </Text>
+            <Text type="body" size="sm" color="primary">
               {project.problem}
-            </p>
-          </div>
+            </Text>
+          </VStack>
 
-          <div>
-            <h2 className="drawer-section-title">Architecture Flow</h2>
-            <div className="arch-flow">
+          <VStack gap={2}>
+            <Text type="code" size="xs" color="secondary" weight="semibold">
+              ARCHITECTURE FLOW
+            </Text>
+            <HStack gap={1.5} wrap="wrap" vAlign="center">
               {project.architectureFlow.map((step, index) => (
                 <Fragment key={step}>
-                  <span className="arch-node">{step}</span>
+                  <Card padding={2} variant="muted">
+                    <Text type="code" size="xs" weight="medium">
+                      {step}
+                    </Text>
+                  </Card>
                   {index < project.architectureFlow.length - 1 && (
-                    <ArrowRight size={14} className="arch-arrow" aria-hidden="true" />
+                    <ArrowRight size={14} className="text-accent shrink-0" aria-hidden="true" />
                   )}
                 </Fragment>
               ))}
-            </div>
-          </div>
+            </HStack>
+          </VStack>
 
-          <div>
-            <h2 className="drawer-section-title">Key Engineering Highlights</h2>
-            <ul className="timeline-points">
+          <VStack gap={1.5}>
+            <Text type="code" size="xs" color="secondary" weight="semibold">
+              KEY ENGINEERING HIGHLIGHTS
+            </Text>
+            <List density="compact" edge="flush">
               {project.engineeringHighlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
+                <ListItem
+                  key={highlight}
+                  startContent={
+                    <Text type="code" size="xs" color="accent">
+                      ▸
+                    </Text>
+                  }
+                  label={
+                    <Text type="body" size="sm" color="primary">
+                      {highlight}
+                    </Text>
+                  }
+                />
               ))}
-            </ul>
-          </div>
+            </List>
+          </VStack>
 
-          <div>
-            <h2 className="drawer-section-title">Stack</h2>
-            <div className="project-tags">
+          <VStack gap={1.5}>
+            <Text type="code" size="xs" color="secondary" weight="semibold">
+              STACK
+            </Text>
+            <HStack gap={1.5} wrap="wrap">
               {project.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
+                <Token key={tag} size="sm" label={tag} />
               ))}
-            </div>
-          </div>
+            </HStack>
+          </VStack>
 
           {project.githubUrl && (
-            <div>
-              <a
+            <HStack paddingBlockStart={1}>
+              <Button
+                variant="secondary"
+                size="sm"
+                label="View Repository"
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
-              >
-                <ExternalLink size={16} />
-                View Repository
-              </a>
-            </div>
+                icon={<ExternalLink size={14} />}
+              />
+            </HStack>
           )}
-        </div>
+        </VStack>
       )}
-    </dialog>
+    </Drawer>
   );
 }
