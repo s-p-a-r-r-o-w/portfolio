@@ -57,7 +57,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative rounded-3xl border overflow-hidden p-6 ${className}`}
+      className={`relative rounded-3xl border overflow-hidden ${className.includes('p-0') ? '' : 'p-6'} ${className}`}
       style={{
         background: backgroundColor,
         borderColor: borderColor,
@@ -70,7 +70,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
           background: `radial-gradient(circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`
         }}
       />
-      <div className="relative z-10">
+      <div className="relative z-10 h-full">
         {children}
       </div>
     </div>

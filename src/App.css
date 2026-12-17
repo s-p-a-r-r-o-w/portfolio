@@ -11,10 +11,12 @@
   /* Sharp squares */
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
@@ -635,7 +637,7 @@ p.hero-summary {
 dialog.drawer-dialog {
   margin: 0 0 0 auto;
   max-width: 620px;
-  width: min(100vw, 620px);
+  width: min(100%, 620px);
   height: 100dvh;
   max-height: 100dvh;
   border: none;
