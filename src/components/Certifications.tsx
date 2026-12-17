@@ -1,53 +1,85 @@
 import { ExternalLink } from 'lucide-react';
 import { SiDocker } from 'react-icons/si';
 import Anthropic from '@lobehub/icons/es/Anthropic';
+import { Card } from '@astryxdesign/core/Card';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Heading } from '@astryxdesign/core/Heading';
+import { List, ListItem } from '@astryxdesign/core/List';
+import { Section } from '@astryxdesign/core/Section';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
 import elasticLogo from '../assets/elastic-logo.svg';
 import ibmLogo from '../assets/ibm-svgrepo.svg';
 import langchainLogo from '../assets/langchain-logo.png';
 import { certifications, type IssuerKey } from '../data';
-import BorderGlow from './BorderGlow';
 
 const getIssuerIcon = (issuerKey: IssuerKey) => {
   switch (issuerKey) {
     case 'anthropic':
-      return <Anthropic size={28} className="cert-icon" />;
+      return <Anthropic size={24} className="shrink-0" />;
     case 'langchain':
-      return <img src={langchainLogo} alt="LangChain Academy" style={{ width: 28, height: 28, flexShrink: 0 }} />;
+      return <img src={langchainLogo} alt="" className="size-6 shrink-0" />;
     case 'ibm':
-      return <img src={ibmLogo} alt="IBM / Coursera" style={{ width: 28, height: 28, flexShrink: 0 }} />;
+      return <img src={ibmLogo} alt="" className="size-6 shrink-0" />;
     case 'docker':
-      return <SiDocker size={28} className="cert-icon" color="#2496ED" />;
+      return <SiDocker size={24} className="shrink-0" />;
     case 'elastic':
-      return <img src={elasticLogo} alt="Elastic" style={{ width: 28, height: 28, flexShrink: 0 }} />;
+      return <img src={elasticLogo} alt="" className="size-6 shrink-0" />;
   }
 };
 
 export default function Certifications() {
   return (
-    <section className="section" id="certifications">
-      <h3 className="section-label">Certifications</h3>
-      <div className="certs-grid">
-        {certifications.map((c) => (
-          <BorderGlow key={c.title} className="cert-card" borderRadius={0}>
-            {getIssuerIcon(c.issuerKey)}
-            <div className="cert-body">
-              <h4 className="cert-title">{c.title}</h4>
-              <p className="cert-issuer">
-                {c.issuer} · {c.date}
-              </p>
-            </div>
-            <a
-              href={c.credentialUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="cert-link"
-              aria-label={`Verify ${c.title} credential`}
-            >
-              <ExternalLink size={16} />
-            </a>
-          </BorderGlow>
-        ))}
-      </div>
-    </section>
+    <Section
+      id="certifications"
+      variant="transparent"
+      maxWidth={1120}
+      paddingBlock={6}
+      paddingInline={4}
+      className="mx-auto scroll-mt-20"
+    >
+      <VStack gap={4}>
+        <Divider />
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={2}>
+          <VStack gap={1}>
+            <Text type="code" size="xsm" color="accent" weight="medium">
+              05 · CREDENTIALS
+            </Text>
+            <Heading level={2} type="display-3" weight="medium">
+              Verified Certifications
+            </Heading>
+          </VStack>
+          <Text type="code" size="sm" color="secondary" hasTabularNumbers>
+            {`~/certs · ${certifications.length} verified`}
+          </Text>
+        </HStack>
+
+        <Card padding={0}>
+          <List hasDividers density="balanced">
+            {certifications.map((cert) => (
+              <ListItem
+                key={cert.title}
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noreferrer"
+                startContent={getIssuerIcon(cert.issuerKey)}
+                label={
+                  <Text type="body" size="sm" weight="medium">
+                    {cert.title}
+                  </Text>
+                }
+                description={
+                  <Text type="code" size="xsm" color="secondary">
+                    {`${cert.issuer} · ${cert.date}`}
+                  </Text>
+                }
+                endContent={<ExternalLink size={15} className="text-secondary shrink-0" aria-hidden="true" />}
+              />
+            ))}
+          </List>
+        </Card>
+      </VStack>
+    </Section>
   );
 }

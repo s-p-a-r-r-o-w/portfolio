@@ -54,13 +54,13 @@ export default function HeroSection({ onInspectProject }: HeroSectionProps) {
           </HStack>
 
           <HStack gap={3} vAlign="center" wrap="wrap">
-            <Link href={profile.github} isExternalLink size="sm" type="code" color="secondary">
+            <Link href={profile.github} label="GitHub" isExternalLink size="sm" type="code" color="secondary">
               <HStack gap={1} vAlign="center">
                 <Github size={14} />
                 GitHub
               </HStack>
             </Link>
-            <Link href={profile.linkedin} isExternalLink size="sm" type="code" color="secondary">
+            <Link href={profile.linkedin} label="LinkedIn" isExternalLink size="sm" type="code" color="secondary">
               <HStack gap={1} vAlign="center">
                 <Linkedin size={14} />
                 LinkedIn
@@ -88,7 +88,7 @@ export default function HeroSection({ onInspectProject }: HeroSectionProps) {
                 <Text type="code" size="xl" weight="semibold" color="accent" hasTabularNumbers>
                   {stat.value}
                 </Text>
-                <Text type="supporting" size="xs" color="secondary">
+                <Text type="supporting" size="xsm" color="secondary">
                   {stat.label}
                 </Text>
               </VStack>

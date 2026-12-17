@@ -24,6 +24,15 @@ import HuggingFace from '@lobehub/icons/es/HuggingFace';
 import LangGraph from '@lobehub/icons/es/LangGraph';
 import LangSmith from '@lobehub/icons/es/LangSmith';
 import Langfuse from '@lobehub/icons/es/Langfuse';
+import { Card } from '@astryxdesign/core/Card';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Heading } from '@astryxdesign/core/Heading';
+import { List, ListItem } from '@astryxdesign/core/List';
+import { Section } from '@astryxdesign/core/Section';
+import { Text } from '@astryxdesign/core/Text';
+import { Token } from '@astryxdesign/core/Token';
+import { VStack } from '@astryxdesign/core/VStack';
 import elasticLogo from '../assets/elasticsearch.svg';
 import langchainLogo from '../assets/langchain-logo.png';
 import mcpLogo from '../assets/mcp-logo.png';
@@ -40,156 +49,116 @@ import azureIcon from '../assets/azure-icon.svg';
 import kibanaSvg from '../assets/kibana.svg';
 import logstashSvg from '../assets/logstash.svg';
 import beatsLogo from '../assets/elastic-beats.svg';
-import { skillCategories, type SkillItem } from '../data';
-import BorderGlow from './BorderGlow';
-import SpotlightCard from './SpotlightCard';
+import { skillCategories } from '../data';
 
 const iconRegistry: Record<string, ReactNode> = {
-  langgraph: <LangGraph.Color size={32} />,
-  langchain: <img src={langchainLogo} alt="LangChain" style={{ width: 32, height: 32 }} />,
-  deepagents: <img src={langchainLogo} alt="DeepAgents" style={{ width: 32, height: 32 }} />,
-  anthropic: <Anthropic size={32} />,
-  mcp: <img src={mcpLogo} alt="MCP" style={{ width: 32, height: 32 }} />,
-  fastmcp: <img src={fastmcpLogo} alt="FastMCP" style={{ width: 32, height: 32 }} />,
-  a2a: <img src={a2aLogo} alt="A2A Protocol" style={{ width: 32, height: 32 }} />,
-  rag: <FiSearch color="#6C63FF" />,
-  huggingface: <HuggingFace.Color size={32} />,
-  ollama: <img src={ollamaLogo} alt="Ollama" style={{ width: 32, height: 32 }} />,
-  llamacpp: <img src={llamaCppLogo} alt="llama.cpp" style={{ width: 32, height: 32 }} />,
-  mlxlm: <FiCpu color="#0F172A" />,
-  prompt: <HiOutlineLightBulb color="#F59E0B" />,
-  langfuse: <Langfuse.Color size={32} />,
-  langsmith: <LangSmith.Color size={32} />,
-  eval: <FiCheckCircle color="#10B981" />,
-  elasticsearch: <img src={elasticLogo} alt="Elasticsearch" style={{ width: 32, height: 32 }} />,
-  opensearch: <img src={opensearchLogo} alt="OpenSearch" style={{ width: 32, height: 32 }} />,
-  pgvector: <img src={postgresqlLogo} alt="pgVector" style={{ width: 32, height: 32 }} />,
-  postgresql: <img src={postgresqlLogo} alt="PostgreSQL" style={{ width: 32, height: 32 }} />,
-  redis: <SiRedis color="#DC382D" />,
-  sqlalchemy: <SiSqlalchemy color="#D71F00" />,
-  alembic: <FiDatabase color="#475569" />,
-  python: <SiPython color="#3776AB" />,
-  fastapi: <SiFastapi color="#009688" />,
-  websockets: <SiSocketdotio color="#0F172A" />,
-  typescript: <SiTypescript color="#3178C6" />,
-  react: <SiReact color="#61DAFB" />,
-  tailwind: <SiTailwindcss color="#06B6D4" />,
-  capacitor: <SiCapacitor color="#119EFF" />,
-  bash: <VscTerminalBash color="#4EAA25" />,
-  aws: <FaAws color="#FF9900" />,
-  azure: <img src={azureIcon} alt="Azure" style={{ width: 32, height: 32 }} />,
-  gcp: <FaGoogle color="#4285F4" />,
-  linux: <img src={linuxLogo} alt="Linux" style={{ width: 32, height: 32 }} />,
-  docker: <SiDocker color="#2496ED" />,
-  kubernetes: <SiKubernetes color="#326CE5" />,
-  jenkins: <img src={jenkinsLogo} alt="Jenkins" style={{ width: 32, height: 32 }} />,
-  githubactions: <SiGithubactions color="#2088FF" />,
-  sonarqube: <img src={sonarqubeLogo} alt="SonarQube" style={{ width: 32, height: 32 }} />,
-  kibana: <img src={kibanaSvg} alt="Kibana" style={{ width: 32, height: 32 }} />,
-  logstash: <img src={logstashSvg} alt="Logstash" style={{ width: 32, height: 32 }} />,
-  beats: <img src={beatsLogo} alt="Beats" style={{ width: 32, height: 32 }} />,
-  entra: <img src={azureIcon} alt="Azure Entra ID" style={{ width: 32, height: 32 }} />,
-  oauth: <MdOutlineSecurity color="#3B82F6" />,
-  jwt: <FiKey color="#8B5CF6" />,
-  rbac: <MdOutlinePolicy color="#6366F1" />,
-  iam: <FiShield color="#10B981" />,
-  tls: <BsShieldLock color="#EF4444" />,
-  secrets: <BsDatabaseLock color="#EC4899" />,
-};
-
-const SkillCard = ({ tech }: { tech: SkillItem }) => {
-  const icon = iconRegistry[tech.iconKey] ?? <FiCpu color="#6C63FF" />;
-  const cardBody = (
-    <div
-      className="skill-card"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '0.75rem 0.5rem',
-        fontSize: '2rem',
-        height: '100%',
-      }}
-    >
-      {icon}
-      <span
-        style={{
-          fontSize: '0.62rem',
-          marginTop: '0.4rem',
-          color: 'var(--text)',
-          fontWeight: 600,
-          textAlign: 'center',
-          lineHeight: 1.2,
-          wordBreak: 'break-word',
-        }}
-      >
-        {tech.title}
-      </span>
-    </div>
-  );
-
-  return (
-    <BorderGlow className="skill-card-wrapper" borderRadius={0}>
-      <SpotlightCard
-        className="rounded-none p-0 h-full"
-        borderColor="transparent"
-        backgroundColor="transparent"
-      >
-        {tech.href ? (
-          <a
-            href={tech.href}
-            target="_blank"
-            rel="noreferrer"
-            title={tech.title}
-            style={{ display: 'block', textDecoration: 'none', height: '100%', cursor: 'pointer' }}
-          >
-            {cardBody}
-          </a>
-        ) : (
-          <div title={tech.title} style={{ height: '100%', cursor: 'default' }}>
-            {cardBody}
-          </div>
-        )}
-      </SpotlightCard>
-    </BorderGlow>
-  );
+  langgraph: <LangGraph.Color size={16} />,
+  langchain: <img src={langchainLogo} alt="" className="size-4 shrink-0" />,
+  deepagents: <img src={langchainLogo} alt="" className="size-4 shrink-0" />,
+  anthropic: <Anthropic size={16} />,
+  mcp: <img src={mcpLogo} alt="" className="size-4 shrink-0" />,
+  fastmcp: <img src={fastmcpLogo} alt="" className="size-4 shrink-0" />,
+  a2a: <img src={a2aLogo} alt="" className="size-4 shrink-0" />,
+  rag: <FiSearch size={14} className="text-accent" />,
+  huggingface: <HuggingFace.Color size={16} />,
+  ollama: <img src={ollamaLogo} alt="" className="size-4 shrink-0" />,
+  llamacpp: <img src={llamaCppLogo} alt="" className="size-4 shrink-0" />,
+  mlxlm: <FiCpu size={14} />,
+  prompt: <HiOutlineLightBulb size={15} />,
+  langfuse: <Langfuse.Color size={16} />,
+  langsmith: <LangSmith.Color size={16} />,
+  eval: <FiCheckCircle size={14} className="text-accent" />,
+  elasticsearch: <img src={elasticLogo} alt="" className="size-4 shrink-0" />,
+  opensearch: <img src={opensearchLogo} alt="" className="size-4 shrink-0" />,
+  pgvector: <img src={postgresqlLogo} alt="" className="size-4 shrink-0" />,
+  postgresql: <img src={postgresqlLogo} alt="" className="size-4 shrink-0" />,
+  redis: <SiRedis size={15} />,
+  sqlalchemy: <SiSqlalchemy size={15} />,
+  alembic: <FiDatabase size={14} />,
+  python: <SiPython size={15} />,
+  fastapi: <SiFastapi size={15} />,
+  websockets: <SiSocketdotio size={15} />,
+  typescript: <SiTypescript size={15} />,
+  react: <SiReact size={15} />,
+  tailwind: <SiTailwindcss size={15} />,
+  capacitor: <SiCapacitor size={15} />,
+  bash: <VscTerminalBash size={15} />,
+  aws: <FaAws size={15} />,
+  azure: <img src={azureIcon} alt="" className="size-4 shrink-0" />,
+  gcp: <FaGoogle size={14} />,
+  linux: <img src={linuxLogo} alt="" className="size-4 shrink-0" />,
+  docker: <SiDocker size={15} />,
+  kubernetes: <SiKubernetes size={15} />,
+  jenkins: <img src={jenkinsLogo} alt="" className="size-4 shrink-0" />,
+  githubactions: <SiGithubactions size={15} />,
+  sonarqube: <img src={sonarqubeLogo} alt="" className="size-4 shrink-0" />,
+  kibana: <img src={kibanaSvg} alt="" className="size-4 shrink-0" />,
+  logstash: <img src={logstashSvg} alt="" className="size-4 shrink-0" />,
+  beats: <img src={beatsLogo} alt="" className="size-4 shrink-0" />,
+  entra: <img src={azureIcon} alt="" className="size-4 shrink-0" />,
+  oauth: <MdOutlineSecurity size={15} />,
+  jwt: <FiKey size={14} />,
+  rbac: <MdOutlinePolicy size={15} />,
+  iam: <FiShield size={14} />,
+  tls: <BsShieldLock size={14} />,
+  secrets: <BsDatabaseLock size={14} />,
 };
 
 export default function Skills() {
   return (
-    <section className="section" id="skills">
-      <h3 className="section-label">Skills</h3>
+    <Section
+      id="skills"
+      variant="transparent"
+      maxWidth={1120}
+      paddingBlock={6}
+      paddingInline={4}
+      className="mx-auto scroll-mt-20"
+    >
+      <VStack gap={4}>
+        <Divider />
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={2}>
+          <VStack gap={1}>
+            <Text type="code" size="xsm" color="accent" weight="medium">
+              04 · PRODUCTION STACK
+            </Text>
+            <Heading level={2} type="display-3" weight="medium">
+              Skills
+            </Heading>
+          </VStack>
+          <Text type="code" size="sm" color="secondary" hasTabularNumbers>
+            {`~/stack · ${skillCategories.length} layers`}
+          </Text>
+        </HStack>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-        {skillCategories.map((category) => (
-          <div key={category.label}>
-            <h4
-              style={{
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'var(--muted)',
-                marginBottom: '1rem',
-              }}
-            >
-              {category.label}
-            </h4>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))',
-                gap: '1rem',
-              }}
-            >
-              {category.skills.map((tech) => (
-                <SkillCard key={tech.title} tech={tech} />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+        <Card padding={0}>
+          <List hasDividers density="spacious">
+            {skillCategories.map((category) => (
+              <ListItem
+                key={category.label}
+                align="start"
+                label={
+                  <VStack gap={2} paddingBlock={0.5}>
+                    <Text type="code" size="xsm" color="secondary" weight="semibold">
+                      {category.label}
+                    </Text>
+                    <HStack gap={1.5} wrap="wrap">
+                      {category.skills.map((tech) => (
+                        <Token
+                          key={tech.title}
+                          size="sm"
+                          label={tech.title}
+                          icon={iconRegistry[tech.iconKey] ?? <FiCpu size={14} />}
+                          href={tech.href}
+                        />
+                      ))}
+                    </HStack>
+                  </VStack>
+                }
+              />
+            ))}
+          </List>
+        </Card>
+      </VStack>
+    </Section>
   );
 }
