@@ -1,78 +1,55 @@
-import { useState } from 'react';
-import { FileText, Menu, X } from 'lucide-react';
+import { FileText, Moon, Sun } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { TopNav, TopNavHeading, TopNavItem } from '@astryxdesign/core/TopNav';
 import { profile } from '../data';
 
+interface NavbarProps {
+  mode: 'dark' | 'light';
+  onToggleMode: () => void;
+}
+
 const NAV_LINKS = [
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Systems', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Certifications', href: '#certifications' },
+  { label: '~/capabilities', href: '#capabilities' },
+  { label: '~/systems', href: '#projects' },
+  { label: '~/experience', href: '#experience' },
+  { label: '~/stack', href: '#skills' },
+  { label: '~/contact', href: '#contact' },
 ];
 
-export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export default function Navbar({ mode, onToggleMode }: NavbarProps) {
   return (
-    <header className="navbar">
-      <div className="navbar-inner">
-        <a href="#home" className="navbar-brand">
-          SV<span style={{ color: 'var(--accent)' }}>.</span>
-        </a>
-
-        <nav className="navbar-links" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="navbar-link">
-              {link.label}
-            </a>
+    <TopNav
+      label="Primary navigation"
+      heading={<TopNavHeading heading="saravanan.work" headingHref="#top" />}
+      startContent={
+        <>
+          {NAV_LINKS.map((item) => (
+            <TopNavItem key={item.href} label={item.label} href={item.href} />
           ))}
-          <a
+        </>
+      }
+      endContent={
+        <HStack gap={1.5} vAlign="center">
+          <Button
+            variant="secondary"
+            size="sm"
+            label="Resume PDF"
             href={profile.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="navbar-resume"
-          >
-            <FileText size={14} />
-            Resume
-          </a>
-        </nav>
-
-        <button
-          type="button"
-          className="navbar-mobile-toggle"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <nav className="navbar-mobile-menu" aria-label="Mobile navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="navbar-link"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="navbar-resume"
-            style={{ alignSelf: 'flex-start' }}
-            onClick={() => setMobileOpen(false)}
-          >
-            <FileText size={14} />
-            Resume
-          </a>
-        </nav>
-      )}
-    </header>
+            icon={<FileText size={14} />}
+          />
+          <Button
+            isIconOnly
+            variant="ghost"
+            size="sm"
+            label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            icon={mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            onClick={onToggleMode}
+          />
+        </HStack>
+      }
+    />
   );
 }
