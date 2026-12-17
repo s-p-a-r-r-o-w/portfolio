@@ -1,22 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
+import { profile } from '../data';
 
-const roles = [
-  'Agentic AI Developer',
-  'AI Workflow Automation Specialist',
-  'Backend Engineer',
-  'DevOps & Cloud Engineer',
-  'Frontend Vibe Coder',
-];
-
-export default function GlitchText() {
+export default function GlitchText({ roles = profile.roles }: { roles?: string[] }) {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState(roles[0]);
+  const [displayText, setDisplayText] = useState(roles[0] ?? '');
   const [isGlitching, setIsGlitching] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`';
-
-  const getRandomChar = () => glitchChars[Math.floor(Math.random() * glitchChars.length)];
 
   const glitchText = useCallback((text: string, intensity: number) => {
     return text
@@ -24,7 +15,7 @@ export default function GlitchText() {
       .map((char) => {
         if (char === ' ') return ' ';
         if (Math.random() < intensity) {
-          return getRandomChar();
+          return glitchChars[Math.floor(Math.random() * glitchChars.length)];
         }
         return char;
       })
@@ -32,23 +23,24 @@ export default function GlitchText() {
   }, []);
 
   const cycleRole = useCallback(() => {
+    if (roles.length === 0) return;
     setIsGlitching(true);
     let iterations = 0;
     const maxIterations = 10;
-    
+
     const interval = setInterval(() => {
+      const nextIndex = (roleIndex + 1) % roles.length;
       if (iterations < maxIterations) {
-        setDisplayText(glitchText(roles[(roleIndex + 1) % roles.length], 0.8 - (iterations * 0.08)));
+        setDisplayText(glitchText(roles[nextIndex], 0.8 - iterations * 0.08));
         iterations++;
       } else {
         clearInterval(interval);
-        const nextIndex = (roleIndex + 1) % roles.length;
         setDisplayText(roles[nextIndex]);
         setRoleIndex(nextIndex);
         setIsGlitching(false);
       }
     }, 50);
-  }, [roleIndex, glitchText]);
+  }, [roleIndex, roles, glitchText]);
 
   useEffect(() => {
     const interval = setInterval(() => {
