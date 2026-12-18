@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from '@astryxdesign/core/AppShell';
+import { VStack } from '@astryxdesign/core/VStack';
 import { Theme } from '@astryxdesign/core/theme';
 import type { ProjectCategory } from './data';
 import { terminalTheme } from './themes/terminal';
 import Navbar from './components/Navbar';
+import PixelBlast from './components/PixelBlast';
 import HeroSection from './components/HeroSection';
 import Capabilities from './components/Capabilities';
 import Projects from './components/Projects';
@@ -49,17 +51,43 @@ export default function App() {
           />
         }
       >
-        <HeroSection />
-        <Capabilities onSelectCategory={setActiveCategory} />
-        <Projects
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
+        <PixelBlast
+          className={
+            mode === 'dark'
+              ? 'fixed inset-0 pointer-events-none z-0 opacity-30'
+              : 'fixed inset-0 pointer-events-none z-0 opacity-25'
+          }
+          variant="square"
+          pixelSize={3}
+          color={mode === 'dark' ? '#00FF88' : '#007A42'}
+          accentColor={mode === 'dark' ? '#00FF88' : '#006B39'}
+          lightMode={mode === 'light'}
+          patternScale={2.2}
+          patternDensity={0.75}
+          softness={0.6}
+          glow={0.18}
+          twinkle={0.3}
+          drift={0.15}
+          speed={0.4}
+          hoverEffect="reveal"
+          enableRipples
+          edgeFade={0.2}
+          transparent
+          intro={false}
         />
-        <Experience />
-        <Skills />
-        <Certifications />
-        <ContactSection />
-        <Footer />
+        <VStack className="relative z-10">
+          <HeroSection />
+          <Capabilities onSelectCategory={setActiveCategory} />
+          <Projects
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
+          <Experience />
+          <Skills />
+          <Certifications />
+          <ContactSection />
+          <Footer />
+        </VStack>
       </AppShell>
     </Theme>
   );
