@@ -11,7 +11,7 @@ import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
 import profileImage from '../assets/ghibli_dp.jpeg';
-import { profile, proofStats } from '../data';
+import { profile } from '../data';
 
 export default function HeroSection() {
   return (
@@ -75,21 +75,6 @@ export default function HeroSection() {
                 Resume PDF
               </HStack>
             </Link>
-          </HStack>
-
-          <Divider />
-
-          <HStack gap={5} wrap="wrap" vAlign="start">
-            {proofStats.map((stat) => (
-              <VStack key={stat.label} gap={0.5}>
-                <Text type="code" size="xl" weight="semibold" color="accent" hasTabularNumbers>
-                  {stat.value}
-                </Text>
-                <Text type="supporting" size="xsm" color="secondary">
-                  {stat.label}
-                </Text>
-              </VStack>
-            ))}
           </HStack>
         </VStack>
 

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   profile,
-  proofStats,
   capabilities,
   skillCategories,
   experience,
@@ -10,11 +9,10 @@ import {
   certifications,
 } from '../src/data.ts';
 
-test('profile and proofStats match Dec 2026 resume positioning', () => {
+test('profile matches Dec 2026 resume positioning', () => {
   assert.equal(profile.name, 'Saravanan Vallimanalan');
   assert.equal(profile.resumeUrl, '/Saravanan_Vallimanalan_Resume.pdf');
   assert.ok(!profile.roles.includes('Frontend Vibe Coder'));
-  assert.equal(proofStats.length, 4);
 });
 
 test('capabilities and projects enforce completed private-repo constraints', () => {

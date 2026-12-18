@@ -14,12 +14,6 @@ export interface Profile {
   roles: string[];
 }
 
-export interface ProofStat {
-  value: string;
-  label: string;
-  detail: string;
-}
-
 export interface CapabilityPillar {
   id: string;
   title: string;
@@ -89,29 +83,6 @@ export const profile: Profile = {
     'DevOps & Cloud Automation Engineer',
   ],
 };
-
-export const proofStats: ProofStat[] = [
-  {
-    value: '10K+',
-    label: 'Daily AI Queries',
-    detail: 'Distributed copilot & workflow traffic',
-  },
-  {
-    value: '500+',
-    label: 'Engineers Served',
-    detail: 'Conversational MCP & telemetry tools',
-  },
-  {
-    value: '90%',
-    label: 'Operational Toil Cut',
-    detail: 'Automated triage & pipeline workflows',
-  },
-  {
-    value: '95%+',
-    label: 'RAG Precision',
-    detail: 'Grounded semantic search with ELSER',
-  },
-];
 
 export const capabilities: CapabilityPillar[] = [
   {
