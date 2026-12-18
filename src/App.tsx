@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from '@astryxdesign/core/AppShell';
 import { Theme } from '@astryxdesign/core/theme';
-import { projects, type ProjectCategory, type ProjectItem } from './data';
+import type { ProjectCategory } from './data';
 import { terminalTheme } from './themes/terminal';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -28,7 +28,6 @@ function getInitialMode(): 'dark' | 'light' {
 export default function App() {
   const [mode, setMode] = useState<'dark' | 'light'>(getInitialMode);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     try {
@@ -37,13 +36,6 @@ export default function App() {
       // Ignore storage errors
     }
   }, [mode]);
-
-  const handleInspectProjectById = (projectId: string) => {
-    const target = projects.find((p) => p.id === projectId);
-    if (!target) return;
-    setActiveCategory('All');
-    setSelectedProject(target);
-  };
 
   return (
     <Theme theme={terminalTheme} mode={mode}>
@@ -57,13 +49,11 @@ export default function App() {
           />
         }
       >
-        <HeroSection onInspectProject={handleInspectProjectById} />
+        <HeroSection />
         <Capabilities onSelectCategory={setActiveCategory} />
         <Projects
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
-          selectedProject={selectedProject}
-          onSelectProject={setSelectedProject}
         />
         <Experience />
         <Skills />

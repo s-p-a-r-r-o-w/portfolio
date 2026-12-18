@@ -1,5 +1,6 @@
 import { FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
 import { Divider } from '@astryxdesign/core/Divider';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack } from '@astryxdesign/core/HStack';
@@ -9,14 +10,10 @@ import { Section } from '@astryxdesign/core/Section';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
+import profileImage from '../assets/ghibli_dp.jpeg';
 import { profile, proofStats } from '../data';
-import TerminalConsole from './TerminalConsole';
 
-interface HeroSectionProps {
-  onInspectProject: (projectId: string) => void;
-}
-
-export default function HeroSection({ onInspectProject }: HeroSectionProps) {
+export default function HeroSection() {
   return (
     <Section
       id="top"
@@ -26,7 +23,7 @@ export default function HeroSection({ onInspectProject }: HeroSectionProps) {
       paddingInline={4}
       className="mx-auto scroll-mt-20"
     >
-      <Grid columns={{ minWidth: 320, max: 2 }} gap={6} align="center">
+      <Grid columns={{ minWidth: 300, max: 2 }} gap={6} align="center">
         <VStack gap={4} hAlign="start">
           <HStack gap={1.5} vAlign="center" wrap="wrap">
             <StatusDot variant="success" label="Anthropic Certified" />
@@ -37,7 +34,7 @@ export default function HeroSection({ onInspectProject }: HeroSectionProps) {
 
           <VStack gap={1.5}>
             <Heading level={1} type="display-1" weight="medium">
-              $ hi, I&apos;m Saravanan
+              {profile.name}
             </Heading>
             <Text type="code" size="base" color="secondary">
               Backend &amp; Agentic AI Engineer · Bengaluru
@@ -96,7 +93,26 @@ export default function HeroSection({ onInspectProject }: HeroSectionProps) {
           </HStack>
         </VStack>
 
-        <TerminalConsole onInspectProject={onInspectProject} />
+        <VStack hAlign="center">
+          <Card padding={1} maxWidth={340} elevation="low">
+            <VStack gap={0}>
+              <img
+                src={profileImage}
+                alt={profile.name}
+                className="w-full aspect-square object-cover block"
+              />
+              <Divider />
+              <HStack padding={2} hAlign="between" vAlign="center" gap={2}>
+                <Text type="code" size="xsm" color="secondary">
+                  ~/saravanan.work
+                </Text>
+                <Text type="code" size="xsm" color="accent" hasTabularNumbers>
+                  5 yrs · Agentic AI
+                </Text>
+              </HStack>
+            </VStack>
+          </Card>
+        </VStack>
       </Grid>
     </Section>
   );

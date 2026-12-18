@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Divider } from '@astryxdesign/core/Divider';
@@ -17,16 +18,13 @@ const CATEGORIES: ProjectCategory[] = ['All', 'Agentic AI & MCP', 'Full-Stack Pr
 interface ProjectsProps {
   activeCategory: ProjectCategory;
   onCategoryChange: (category: ProjectCategory) => void;
-  selectedProject: ProjectItem | null;
-  onSelectProject: (project: ProjectItem | null) => void;
 }
 
 export default function Projects({
   activeCategory,
   onCategoryChange,
-  selectedProject,
-  onSelectProject,
 }: ProjectsProps) {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const filteredProjects =
     activeCategory === 'All'
       ? projects
@@ -75,7 +73,7 @@ export default function Projects({
               label={`Inspect ${project.title} architecture`}
               padding={5}
               height="100%"
-              onClick={() => onSelectProject(project)}
+              onClick={() => setSelectedProject(project)}
             >
               <VStack gap={2} height="100%" vAlign="between">
                 <VStack gap={2}>
@@ -117,7 +115,7 @@ export default function Projects({
 
       <ProjectDrawer
         project={selectedProject}
-        onClose={() => onSelectProject(null)}
+        onClose={() => setSelectedProject(null)}
       />
     </Section>
   );
