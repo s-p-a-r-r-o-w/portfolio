@@ -75,7 +75,7 @@ export default function App() {
           transparent
           intro={false}
         />
-        <VStack className="relative z-10">
+        <VStack className="relative z-0 block">
           <HeroSection />
           <Capabilities onSelectCategory={setActiveCategory} />
           <Projects
