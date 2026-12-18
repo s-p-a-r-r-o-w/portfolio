@@ -1,7 +1,7 @@
 import { FileText, Moon, Sun } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { HStack } from '@astryxdesign/core/HStack';
-import { TopNav, TopNavHeading, TopNavItem } from '@astryxdesign/core/TopNav';
+import { TopNav, TopNavItem } from '@astryxdesign/core/TopNav';
 import { profile } from '../data';
 
 interface NavbarProps {
@@ -21,8 +21,7 @@ export default function Navbar({ mode, onToggleMode }: NavbarProps) {
   return (
     <TopNav
       label="Primary navigation"
-      heading={<TopNavHeading heading="saravanan.work" headingHref="#top" />}
-      startContent={
+      centerContent={
         <>
           {NAV_LINKS.map((item) => (
             <TopNavItem key={item.href} label={item.label} href={item.href} />

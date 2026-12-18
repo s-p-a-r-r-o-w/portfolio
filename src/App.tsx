@@ -15,28 +15,12 @@ import Certifications from './components/Certifications';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
-const THEME_MODE_STORAGE_KEY = 'portfolio-theme-mode';
-
-function getInitialMode(): 'dark' | 'light' {
-  try {
-    const saved = window.localStorage.getItem(THEME_MODE_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
-  return 'dark';
-}
-
 export default function App() {
-  const [mode, setMode] = useState<'dark' | 'light'>(getInitialMode);
+  const [mode, setMode] = useState<'dark' | 'light'>('dark');
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(THEME_MODE_STORAGE_KEY, mode);
-    } catch {
-      // Ignore storage errors
-    }
+    document.documentElement.dataset.theme = mode;
   }, [mode]);
 
   return (
